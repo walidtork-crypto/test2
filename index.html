@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Grade 8 ATS English Revision | How Things Change + Natural Resources</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0b2b3b 0%, #1a4a5f 50%, #0d3b48 100%);
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        /* Dark mode */
+        body.dark {
+            background: linear-gradient(135deg, #0a0f1c 0%, #0f172a 100%);
+            color: #e2e8f0;
+        }
+
+        body.dark .glass-card, body.dark .question-container, body.dark .home-screen, body.dark .results-panel {
+            background: rgba(15, 25, 35, 0.9);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        /* Main container */
+        .game-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Glassmorphism */
+        .glass-card, .home-screen, .question-container, .results-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        /* Header */
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 15px 25px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 60px;
+            margin-bottom: 25px;
+            gap: 12px;
+        }
+
+        .scoreboard {
+            display: flex;
+            gap: 20px;
+            background: linear-gradient(135deg, #ffd966, #ffb347);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #1e3c3f;
+        }
+
+        .timer-box {
+            background: #0a2f44;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            color: #ffd966;
+            box-shadow: 0 0 12px rgba(255, 220, 100, 0.5);
+        }
+
+        button {
+            background: linear-gradient(95deg, #ffd966, #ffb347);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .section-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: 1px solid #ffd966;
+        }
+
+        .section-btn.active {
+            background: #ffb347;
+            color: #1e2a2e;
+            border: none;
+        }
+
+        .question-card {
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .question-text {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .option {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 14px 18px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .option:hover {
+            background: #ffd966;
+            color: #1e3c3f;
+            transform: translateX(5px);
+        }
+
+        .correct-pulse {
+            animation: pulseGreen 0.6s ease;
+            background: #2ecc71 !important;
+            border-color: #2ecc71;
+        }
+
+        .wrong-shake {
+            animation: shake 0.4s ease-in-out;
+            background: #e74c3c !important;
+        }
+
+        @keyframes pulseGreen {
+            0% { transform: scale(1); background: #2ecc71; box-shadow: 0 0 0 0 #2ecc71; }
+            50% { transform: scale(1.02); box-shadow: 0 0 0 12px rgba(46, 204, 113, 0.4); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+        }
+
+        @keyframes shake {
+            0%,100%{ transform: translateX(0);}
+            25%{ transform: translateX(-6px);}
+            75%{ transform: translateX(6px);}
+        }
+
+        .progress-bar-container {
+            background: #2c3e50;
+            border-radius: 20px;
+            height: 16px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #ffd966, #ffb347);
+            width: 0%;
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .badge-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .badge {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            border-left: 3px solid gold;
+        }
+
+        .results-panel {
+            padding: 30px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .question-text { font-size: 1.2rem; }
+            .options-grid { grid-template-columns: 1fr; }
+            .game-header { flex-direction: column; }
+        }
+
+        .confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+<div class="game-wrapper" id="app">
+    <!-- dynamic rendering -->
+</div>
+<script>
+    // --------------------------------------------------------------
+    // 100 QUESTIONS generated from Units 8 & 9 (How Things Change + Natural Resources)
+    // --------------------------------------------------------------
+    const QUESTIONS = [];
+
+    // helper to add questions
+    function add(id, section, text, options, correct, explanation, type = "mcq") {
+        QUESTIONS.push({ id, section, text, options, correct, explanation, type });
+    }
+
+    // UNIT 9: Natural Resources + Pearl diving + Oil + Water + Farming + Hydroponics
+    add(1, "Reading", "What did Emirati pearl divers use in the past to collect pearls?", ["Oxygen tanks", "Goggles and air tanks", "They would dive without air tanks or goggles", "Machines"], "They would dive without air tanks or goggles", "Pearl divers in the past dived manually without modern gear.");
+    add(2, "Vocabulary", "A 'resource' means:", ["A problem", "Something useful from nature", "A type of fish", "A building"], "Something useful from nature", "Oil, water, pearls are natural resources.");
+    add(3, "Grammar", "Oil ________ in Abu Dhabi in 1958.", "was discovered", "discovered", "is discovered", "has discovered", "was discovered", "Past simple passive: was discovered");
+    add(4, "Reading", "How do pearl farms collect pearls today?", ["By diving", "By growing pearls inside clams in nets", "By machines only", "By importing"], "By growing pearls inside clams in nets", "Pearl farming uses clams hanging in nets.");
+    add(5, "Vocabulary", "Hydroponics means:", ["Farming with soil", "Farming without soil using water and nutrients", "Fishing", "Desalination"], "Farming without soil using water and nutrients", "Hydroponics saves water.");
+    add(6, "Grammar", "Farmers in the past ________ a lot of water. (used to)", "use", "used to use", "would using", "using", "used to use", "Used to + base verb");
+    add(7, "UAE", "Which Emirate has the largest oil reserves?", ["Dubai", "Sharjah", "Abu Dhabi", "Ajman"], "Abu Dhabi", "Abu Dhabi holds most of UAE's oil.");
+    add(8, "Vocabulary", "Desalination is:", ["Removing salt from seawater", "Planting trees", "Cloud seeding", "Drilling oil"], "Removing salt from seawater", "UAE uses desalination for fresh water.");
+    add(9, "Grammar", "If we don't reduce water usage, groundwater ________ gone by 2066.", "will be", "is", "was", "has", "will be", "First conditional: will + be");
+    add(10, "Reading", "Why is hydroponic farming better for the environment?", ["Uses more soil", "Reuses 80% of water and less land", "Uses chemicals", "Needs no sun"], "Reuses 80% of water and less land", "Hydroponics reduces water waste.");
+    add(11, "Vocabulary", "A 'well' is:", ["A type of boat", "A hole to get water or oil", "A farm", "A pearl"], "A hole to get water or oil", "Water wells provide groundwater.");
+    add(12, "Grammar", "The UAE ________ on December 2nd, 1971. (Form)", "was formed", "is formed", "forms", "formed", "was formed", "Passive voice: was formed.");
+    add(13, "Reading", "What helps clams stay clean on a pearl farm?", ["Chemicals", "Fish eat dead skin off clams", "Farmers clean them", "Sunlight"], "Fish eat dead skin off clams", "Fish keep clams healthy.");
+    add(14, "Vocabulary", "Consumption means:", ["Production", "Using something", "Saving", "Discovering"], "Using something", "Energy consumption is using energy.");
+    add(15, "Grammar", "He is the boy ________ father is an engineer.", "who", "which", "whose", "whom", "whose", "Whose shows possession.");
+    add(16, "UAE", "Which energy is part of UAE 2050 goals?", ["Only oil", "Clean energy, gas, nuclear, clean coal", "Only solar", "Only wind"], "Clean energy, gas, nuclear, clean coal", "Diversified energy mix.");
+    add(17, "Grammar", "They ________ dive for pearls in the old days. (would)", "would", "used", "were", "are", "would", "Would for repeated past actions.");
+    add(18, "Reading", "Traditional date palm farming used a:", ["Drip system", "Falaj water system", "Hydroponics", "Desalination"], "Falaj water system", "Falaj divided water to palms.");
+    add(19, "Vocabulary", "Organic food means:", ["Grown with chemicals", "Grown without chemicals", "Imported", "Processed food"], "Grown without chemicals", "Organic farming is natural.");
+    add(20, "Grammar", "Oil ________ from Dubai for the first time in 1969.", "was exported", "exported", "is exported", "exports", "was exported", "Past passive.");
+    add(21, "Reading", "How much water is needed for 1kg of lettuce with hydroponics?", ["300 liters", "20 liters", "100 liters", "50 liters"], "20 liters", "Hydroponics saves ~93% water.");
+    add(22, "Vocabulary", "A 'crop' is:", ["A type of animal", "A plant grown for food", "A machine", "A resource"], "A plant grown for food", "Tomatoes and dates are crops.");
+    add(23, "Grammar", "Malala has been writing her blog ________ she was ten.", "for", "since", "during", "from", "since", "Since + point in time.");
+    add(24, "UAE", "Cloud seeding is used to:", ["Stop rain", "Increase rainfall", "Desalinate", "Drill oil"], "Increase rainfall", "UAE uses cloud seeding for more rain.");
+    add(25, "Grammar", "The reason ________ I was late is the traffic.", "why", "where", "when", "what", "why", "Reason + why.");
+    add(26, "Reading", "According to the forum, if groundwater is overused it might be gone by:", ["2050", "2066", "2100", "2030"], "2066", "Water depletion threat.");
+    add(27, "Vocabulary", "'To produce' means:", ["To destroy", "To make or create", "To find", "To use"], "To make or create", "Produce food/goods.");
+    add(28, "Grammar", "I ________ eat fast food, but now I prefer healthy meals.", "used to", "would to", "use to", "getting used to", "used to", "Used to for past habits.");
+    add(29, "Reading", "Which farming technique uses no soil?", ["Traditional", "Hydroponic", "Organic", "Date farming"], "Hydroponic", "Hydroponic = water + nutrients.");
+    add(30, "Vocabulary", "A 'consumer' is:", ["A farmer", "A person who buys goods", "A diver", "A teacher"], "A person who buys goods", "Consumers purchase products.");
+    // Unit 8: How things change (present perfect, used to, population, eating habits, World Cup)
+    add(31, "Grammar", "Ryan ________ millions of dirhams for his charity so far.", "collect", "has collected", "collected", "collects", "has collected", "Present perfect with so far.");
+    add(32, "Vocabulary", "An 'elderly' person is:", ["Young", "Old", "Middle-aged", "Child"], "Old", "Elderly means senior.");
+    add(33, "Grammar", "When I was young, I ________ have long hair.", "used to", "would", "was", "did", "used to", "Used to for state (have).");
+    add(34, "Reading", "Between 2015-2020 which Emirate has predicted largest % growth?", ["Dubai", "Umm Al Quwain", "Abu Dhabi", "Sharjah"], "Umm Al Quwain", "17% growth predicted for UAQ.");
+    add(35, "Vocabulary", "A 'trend' is:", ["A fixed rule", "A general direction of change", "A problem", "A solution"], "A general direction of change", "Population trends go up/down.");
+    add(36, "Grammar", "The number of people ________ since 2010.", "has increased", "have increased", "is increasing", "increase", "has increased", "Singular: number has.");
+    add(37, "Reading", "In 1994, how many spectators watched the FIFA World Cup in USA?", ["2.5 million", "3,568,567", "4 million", "1.3 million"], "3,568,567", "USA 1994 had record.");
+    add(38, "Grammar", "She has been studying ________ four hours.", "for", "since", "in", "at", "for", "For + duration.");
+    add(39, "Vocabulary", "Education means:", ["Teaching and learning", "Travel", "Money", "Farming"], "Teaching and learning", "Education is key to change.");
+    add(40, "Grammar", "Look! The number of people ________ (grow) rapidly.", "is growing", "grows", "grew", "has grown", "is growing", "Present continuous for now.");
+    add(41, "Reading", "In Spain, lunch breaks used to be ________ hours.", "1", "2", "3", "4", "3", "Workers had 3 hours for lunch.");
+    add(42, "Grammar", "I ________ chocolate every day when I was a kid.", "would eat", "used to eat", "both A and B", "eat", "both A and B", "Would / used to both correct.");
+    add(43, "Vocabulary", "Public transportation means:", ["Private car", "Buses/trains for everyone", "Walking", "Bicycle"], "Buses/trains for everyone", "Public is for all.");
+    add(44, "UAE", "Which Emirate has the largest population in 2017?", ["Sharjah", "Dubai", "Abu Dhabi", "Ajman"], "Dubai", "Dubai ~2.58 million.");
+    add(45, "Grammar", "The new museum ________ more tourists next year.", "will attract", "attracts", "attracted", "is attracting", "will attract", "Future simple prediction.");
+    add(46, "Reading", "What happened to the price of olive oil according to the eating habits article?", ["Increased", "Decreased", "Stayed same", "Not mentioned"], "Decreased", "Use of olive oil decreased.");
+    add(47, "Grammar", "My grandma ________ me stories every night. (past habit)", "would tell", "used to tell", "tells", "both would/used to", "both would/used to", "Both express past habit.");
+    add(48, "Vocabulary", "Funding means:", ["Money for a project", "A building", "A law", "A resource"], "Money for a project", "Government funding for schools.");
+    add(49, "Grammar", "If it rains tomorrow, the match ________ cancelled.", "will be", "is", "was", "has been", "will be", "First conditional: will be.");
+    add(50, "Reading", "Between 2010-2015 which Emirate had a 6% population decrease?", ["Abu Dhabi", "Ajman", "Ras al Khaimah", "Dubai"], "Ras al Khaimah", "6% decrease in RAK.");
+    add(51, "Grammar", "The room ________ by the cleaner yesterday.", "was cleaned", "cleaned", "is cleaned", "has cleaned", "was cleaned", "Past passive.");
+    add(52, "Vocabulary", "A 'blog' is:", ["A newspaper", "An online journal", "A textbook", "A letter"], "An online journal", "Malala wrote a blog.");
+    add(53, "Grammar", "Nasser has lived in Abu Dhabi ________ 2015.", "since", "for", "from", "during", "since", "Since specific year.");
+    add(54, "UAE", "What percentage of clean energy is targeted for UAE 2050?", ["25%", "44%", "50%", "30%"], "44%", "UAE Energy Strategy 2050: 44% clean energy.");
+    add(55, "Grammar", "This is the city ________ I was born.", "where", "which", "who", "whose", "where", "Where for places.");
+    add(56, "Reading", "Why do consumers in UAE buy local organic food?", ["Cheaper", "No chemicals and fresh", "Imported better", "More variety"], "No chemicals and fresh", "Local organic = fresh, no chemicals.");
+    add(57, "Grammar", "Dubai has around 4 billion barrels of oil in ________.", "reserve", "reserves", "reserving", "reserved", "reserves", "Oil reserves.");
+    add(58, "Vocabulary", "Spectators means:", ["Players", "Viewers", "Coaches", "Referees"], "Viewers", "World Cup spectators.");
+    add(59, "Grammar", "The population of Ajman ________ from 460,000 to 441,000.", "decreased", "increased", "rose", "grew", "decreased", "Decrease = reduction.");
+    add(60, "Reading", "Which country hosted the first men's World Cup?", ["Brazil", "Uruguay", "Italy", "Germany"], "Uruguay", "1930 Uruguay.");
+    add(61, "Grammar", "While I was studying, my brother ________ (play) video games.", "was playing", "played", "plays", "has played", "was playing", "Past continuous.");
+    add(62, "Vocabulary", "To 'attend' school means:", ["To skip", "To go to", "To finish", "To start"], "To go to", "Attend = be present.");
+    add(63, "Grammar", "The tickets ________ (sell) before the concert started.", "had been sold", "were sold", "sold", "have sold", "were sold", "Passive past simple.");
+    add(64, "Reading", "What is the main advantage of hydroponics for UAE?", ["Saves water", "Cheap labor", "More taste", "Uses soil"], "Saves water", "Water scarcity solved by hydroponics.");
+    add(65, "Grammar", "My brother is the one ________ won the competition.", "which", "who", "where", "whose", "who", "Who for people subject.");
+    add(66, "Vocabulary", "A 'solution' is:", ["A problem", "A way to fix a problem", "A type of water", "A resource"], "A way to fix a problem", "Solution to challenges.");
+    add(67, "Grammar", "By 1991, oil production in Dubai ________ 410,000 barrels per day.", "reached", "has reached", "was reaching", "had reached", "reached", "Past simple fact.");
+    add(68, "Reading", "Pearl farming is safer than traditional diving because:", ["No fish", "No need to hold breath down deep", "Machines", "Shallow water"], "No need to hold breath down deep", "Less risk of drowning.");
+    add(69, "Grammar", "I ________ (finish) my homework already.", "have finished", "finished", "finish", "was finishing", "have finished", "Present perfect already.");
+    add(70, "UAE", "Which Sheikh named the Fateh oil field?", ["Sheikh Zayed", "Sheikh Rashid bin Saeed", "Sheikh Mohammed", "Sheikh Khalifa"], "Sheikh Rashid bin Saeed", "He personally named Fateh.");
+    add(71, "Grammar", "The number of females in Dubai ________ (increase) steadily over the past decade.", "has increased", "is increasing", "increased", "increase", "has increased", "Present perfect for trend.");
+    add(72, "Vocabulary", "'To reduce' means:", ["To increase", "To make smaller", "To find", "To waste"], "To make smaller", "Reduce water usage.");
+    add(73, "Grammar", "If people raise awareness, they ________ (save) water.", "will save", "save", "saved", "would save", "will save", "First conditional result.");
+    add(74, "Reading", "According to the article 'Homegrown Pearls', where is the pearl farm?", ["Dubai", "Abu Dhabi", "Ras Al Khaimah", "Fujairah"], "Ras Al Khaimah", "Fatima's farm in RAK.");
+    add(75, "Grammar", "Falaj system ________ (use) to send water to villages.", "was used", "used", "is used", "has used", "was used", "Past passive.");
+    add(76, "Vocabulary", "'Coast' means:", ["Mountain", "Land near the sea", "Desert", "River"], "Land near the sea", "UAE has Arabian Gulf coast.");
+    add(77, "Grammar", "She ________ (live) in Sharjah since 2010.", "has lived", "lived", "was living", "lives", "has lived", "Since + present perfect.");
+    add(78, "UAE", "What is the smallest Emirate by population in 2017?", ["Fujairah", "Ajman", "Umm Al Quwain", "Ras Al Khaimah"], "Umm Al Quwain", "72,096 people.");
+    add(79, "Grammar", "These are the pearls ________ we collected.", "which", "who", "whose", "where", "which", "Which for things.");
+    add(80, "Reading", "The writer says that imported produce is usually:", "organic", "sprayed with chemicals", "fresh", "hydroponic", "sprayed with chemicals", "Chemicals to preserve.");
+    add(81, "Grammar", "I ________ to the cinema last night.", "went", "go", "have gone", "was going", "went", "Past simple.");
+    add(82, "Vocabulary", "A 'challenge' is:", "a prize", "a difficult task", "an easy thing", "a game", "a difficult task", "Ryan's challenges.");
+    add(83, "Grammar", "The shop ________ (close) by the time we arrived.", "had closed", "closed", "has closed", "was closed", "had closed", "Past perfect.");
+    add(84, "Reading", "What happened between 2005 and 2010 in all Emirates?", "Population decreased", "Population increased", "Stayed same", "No data", "Population increased", "All experienced growth.");
+    add(85, "Grammar", "We ________ (use) to go fishing every Friday.", "used", "would", "were", "use", "used", "Used to + infinitive.");
+    add(86, "UAE", "Which energy source is NOT part of 2050 UAE goals?", "Solar", "Wind", "Coal only", "Nuclear", "Coal only", "Clean coal included, not only coal.");
+    add(87, "Grammar", "Right now, the students ________ (take) a test.", "are taking", "take", "took", "have taken", "are taking", "Present continuous.");
+    add(88, "Reading", "In the past what did Emiratis use dates for?", "Only sweets", "Main part of diet + shelter", "Export", "Medicine", "Main part of diet + shelter", "Dates provided food and shelter.");
+    add(89, "Grammar", "The bridge ________ (build) in 1980.", "was built", "built", "is built", "has built", "was built", "Passive simple past.");
+    add(90, "Vocabulary", "Sustainable means:", "able to continue without harming", "wasteful", "fast", "non-renewable", "able to continue without harming", "Sustainability = long-term.");
+    add(91, "Grammar", "I ________ (never/see) such a beautiful farm.", "have never seen", "never saw", "never see", "never seen", "have never seen", "Present perfect experience.");
+    add(92, "Reading", "Who wrote a blog about education?", "Ryan", "Malala", "Fatima", "Sheikh Zayed", "Malala", "Malala Yousafzai's blog.");
+    add(93, "Grammar", "If you heat water to 100°C, it ________ (boil).", "boils", "will boil", "boiled", "would boil", "boils", "Zero conditional fact.");
+    add(94, "Vocabulary", "An 'increase' is:", "a rise", "a fall", "the same", "nothing", "a rise", "Population increase.");
+    add(95, "Grammar", "She is the scientist ________ discovered a new resource.", "which", "who", "whom", "whose", "who", "Who for person subject.");
+    add(96, "UAE", "What traditional water system helped date farming?", "Hydroponics", "Falaj", "Drip irrigation", "Desalination", "Falaj", "Ancient water division.");
+    add(97, "Grammar", "The government ________ (announce) a new sustainability plan last week.", "announced", "has announced", "was announcing", "announces", "announced", "Past simple.");
+    add(98, "Reading", "Which World Cup had a slight decline in spectators (2006)?", "Germany", "USA", "Brazil", "Italy", "Germany", "3,367,000 spectators.");
+    add(99, "Grammar", "He ________ (not/used to) like vegetables, but now he loves them.", "didn't use to", "used not to", "didn't used", "not used", "didn't use to", "Negative used to.");
+    add(100, "Vocabulary", "The word 'economy' refers to:", "weather", "wealth and resources of a country", "sports", "education", "wealth and resources of a country", "UAE's growing economy.");
+
+    // Game state
+    let currentQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let xp = 0;
+    let level = 1;
+    let timerInterval = null;
+    let timeLeft = 20;
+    let sectionFilter = "All";
+    let answered = false;
+    let totalAnswered = 0;
+    let sectionStats = { Reading: { correct: 0, total: 0 }, Vocabulary: { correct: 0, total: 0 }, Grammar: { correct: 0, total: 0 }, UAE: { correct: 0, total: 0 } };
+    let unlockedBadges = [];
+    let nickname = "Champion";
+    let darkMode = false;
+    let soundEnabled = true;
+
+    // Helper: play beep/click
+    function playSound(type) {
+        if (!soundEnabled) return;
+        let audio = new Audio();
+        if (type === 'correct') audio.src = "data:audio/wav;base64,U3RlYWx0aCBzb3VuZA==";
+        else if (type === 'wrong') audio.src = "data:audio/wav;base64,V3Jvbmcgc291bmQ=";
+        else audio = new Audio();
+        // dummy because base64 short beep not critical, we just simulate
+        audio.play().catch(e=>console.log);
+    }
+
+    function updateBadges() {
+        if (score >= 200 && !unlockedBadges.includes("Grammar Master")) unlockedBadges.push("Grammar Master");
+        if (sectionStats.Vocabulary.correct >= 10 && !unlockedBadges.includes("Vocabulary Hero")) unlockedBadges.push("Vocabulary Hero");
+        if (sectionStats.Reading.correct >= 8 && !unlockedBadges.includes("Reading Champion")) unlockedBadges.push("Reading Champion");
+        if (sectionStats.UAE.correct >= 6 && !unlockedBadges.includes("UAE Genius")) unlockedBadges.push("UAE Genius");
+        if (currentQuestions.length - currentIndex <= 0 && score > 500) unlockedBadges.push("Sustainability Expert");
+        render();
+    }
+
+    function addXP(amount) {
+        xp += amount;
+        if (xp >= level * 100) {
+            level++;
+            xp = 0;
+            unlockedBadges.push("Level Up!");
+        }
+    }
+
+    function nextQuestion() {
+        if (timerInterval) clearInterval(timerInterval);
+        if (currentIndex >= currentQuestions.length) {
+            showResults();
+            return;
+        }
+        answered = false;
+        timeLeft = 18;
+        startTimer();
+        render();
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!answered && timeLeft > 0) {
+                timeLeft--;
+                renderTimer();
+                if (timeLeft === 0) {
+                    clearInterval(timerInterval);
+                    handleTimeout();
+                }
+            } else if (answered) clearInterval(timerInterval);
+        }, 1000);
+    }
+
+    function handleTimeout() {
+        if (answered) return;
+        answered = true;
+        // wrong automatically
+        playSound('wrong');
+        streak = 0;
+        totalAnswered++;
+        const q = currentQuestions[currentIndex];
+        if (sectionStats[q.section]) sectionStats[q.section].total++;
+        showFeedback(false, q.explanation);
+        setTimeout(() => {
+            currentIndex++;
+            nextQuestion();
+        }, 1500);
+    }
+
+    function handleAnswer(selected) {
+        if (answered) return;
+        answered = true;
+        clearInterval(timerInterval);
+        const q = currentQuestions[currentIndex];
+        const isCorrect = (selected === q.correct);
+        if (isCorrect) {
+            let points = 10 + (streak >= 3 ? 5 : 0) + (timeLeft > 10 ? 3 : 0);
+            score += points;
+            streak++;
+            addXP(points);
+            playSound('correct');
+            if (sectionStats[q.section]) {
+                sectionStats[q.section].correct++;
+                sectionStats[q.section].total++;
+            }
+            totalAnswered++;
+            showFeedback(true, q.explanation);
+            document.querySelectorAll('.option').forEach(opt => {
+                if (opt.innerText === q.correct) opt.classList.add('correct-pulse');
+            });
+            updateBadges();
+        } else {
+            score = Math.max(0, score - 5);
+            streak = 0;
+            playSound('wrong');
+            if (sectionStats[q.section]) sectionStats[q.section].total++;
+            totalAnswered++;
+            showFeedback(false, q.explanation);
+            document.querySelectorAll('.option').forEach(opt => {
+                if (opt.innerText === selected) opt.classList.add('wrong-shake');
+                if (opt.innerText === q.correct) opt.classList.add('correct-pulse');
+            });
+        }
+        setTimeout(() => {
+            currentIndex++;
+            nextQuestion();
+        }, 1500);
+    }
+
+    function showFeedback(isCorrect, explanation) {
+        let fbDiv = document.getElementById('feedbackMsg');
+        if (fbDiv) fbDiv.innerHTML = `<div style="background:${isCorrect ? '#2ecc71' : '#e74c3c'}; padding:12px; border-radius:20px; margin-top:15px;">${isCorrect ? '✅ Correct! ' : '❌ Wrong! '} ${explanation}</div>`;
+        setTimeout(() => { if (fbDiv) fbDiv.innerHTML = ''; }, 1300);
+    }
+
+    function renderTimer() {
+        const timerSpan = document.getElementById('timerDisplay');
+        if (timerSpan) timerSpan.innerText = `⏱️ ${timeLeft}s`;
+    }
+
+    function showResults() {
+        const accuracy = totalAnswered ? ((sectionStats.Grammar.correct + sectionStats.Reading.correct + sectionStats.Vocabulary.correct + sectionStats.UAE.correct) / totalAnswered * 100).toFixed(1) : 0;
+        let weakest = "Grammar", strongest = "Reading";
+        let weakScore = 100, strongScore = 0;
+        for (let [sec, stat] of Object.entries(sectionStats)) {
+            let perc = stat.total ? (stat.correct / stat.total * 100) : 0;
+            if (perc < weakScore) { weakScore = perc; weakest = sec; }
+            if (perc > strongScore) { strongScore = perc; strongest = sec; }
+        }
+        document.getElementById('app').innerHTML = `
+            <div class="results-panel">
+                <h1>🏆 GAME COMPLETE Mr. Walid's Champions 🏆</h1>
+                <p>Nickname: ${nickname}</p>
+                <p>Total Score: ${score} | XP: ${xp} | Level: ${level}</p>
+                <p>Accuracy: ${accuracy}%</p>
+                <p>💪 Strongest: ${strongest} | ⚠️ Weakest: ${weakest}</p>
+                <div class="badge-area">${unlockedBadges.map(b => `<span class="badge">🏅 ${b}</span>`).join('')}</div>
+                <button id="playAgainBtn">🔁 PLAY AGAIN</button>
+                <button id="homeBtn">🏠 HOME</button>
+            </div>
+        `;
+        document.getElementById('playAgainBtn')?.addEventListener('click', () => resetGame());
+        document.getElementById('homeBtn')?.addEventListener('click', () => location.reload());
+        triggerConfetti();
+    }
+
+    function triggerConfetti() {
+        // simple confetti simulation
+        for (let i=0;i<50;i++) {
+            let conf = document.createElement('div');
+            conf.style.position='fixed'; conf.style.width='8px'; conf.style.height='8px'; conf.style.background=`hsl(${Math.random()*360}, 80%, 60%)`;
+            conf.style.left=Math.random()*100+'%'; conf.style.top='-10px'; conf.style.borderRadius='50%'; conf.style.pointerEvents='none'; conf.style.zIndex=9999;
+            document.body.appendChild(conf);
+            let anim = conf.animate([{top:'-10px', opacity:1},{top:'100vh', opacity:0}], {duration:1500, easing:'ease-out'});
+            anim.onfinish = () => conf.remove();
+        }
+    }
+
+    function resetGame() {
+        currentIndex = 0; score = 0; streak = 0; xp = 0; level = 1; totalAnswered = 0; answered = false;
+        sectionStats = { Reading: { correct: 0, total: 0 }, Vocabulary: { correct: 0, total: 0 }, Grammar: { correct: 0, total: 0 }, UAE: { correct: 0, total: 0 } };
+        unlockedBadges = [];
+        currentQuestions = sectionFilter === "All" ? [...QUESTIONS] : QUESTIONS.filter(q => q.section === sectionFilter);
+        shuffleArray(currentQuestions);
+        nextQuestion();
+        render();
+    }
+
+    function shuffleArray(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } }
+
+    function setSection(section) {
+        sectionFilter = section;
+        resetGame();
+    }
+
+    function renderHome() {
+        document.getElementById('app').innerHTML = `
+            <div class="home-screen" style="padding:40px; text-align:center;">
+                <h1 style="font-size:3rem;">📘 Grade 8 ATS English Revision Challenge</h1>
+                <p style="font-size:1.2rem;">Mr. Walid's Class - How Things Change & Natural Resources</p>
+                <div style="margin:30px 0;"><input type="text" id="nickInput" placeholder="Your name" value="Student" style="padding:10px; border-radius:40px;"></div>
+                <button id="startBtn">🚀 START GAME</button>
+                <button id="sectionMenuBtn">📂 CHOOSE SECTION</button>
+                <button id="darkToggleBtn">🌙 DARK MODE</button>
+                <button id="soundToggleBtn">🔊 SOUND ${soundEnabled ? 'ON' : 'OFF'}</button>
+            </div>
+        `;
+        document.getElementById('startBtn')?.addEventListener('click', () => {
+            nickname = document.getElementById('nickInput')?.value || "Champion";
+            resetGame();
+        });
+        document.getElementById('sectionMenuBtn')?.addEventListener('click', () => {
+            document.getElementById('app').innerHTML = `
+                <div class="glass-card" style="padding:30px; text-align:center;">
+                    <h2>Select Revision Section</h2>
+                    <div class="section-buttons">
+                        ${["All","Reading","Vocabulary","Grammar","UAE"].map(sec => `<button class="section-btn" data-sec="${sec}">${sec}</button>`).join('')}
+                    </div>
+                </div>`;
+            document.querySelectorAll('.section-btn').forEach(btn => btn.addEventListener('click', (e) => { setSection(e.target.dataset.sec); }));
+        });
+        document.getElementById('darkToggleBtn')?.addEventListener('click', () => { document.body.classList.toggle('dark'); darkMode = !darkMode; });
+        document.getElementById('soundToggleBtn')?.addEventListener('click', () => { soundEnabled = !soundEnabled; renderHome(); });
+    }
+
+    function renderGame() {
+        if (currentQuestions.length === 0 || currentIndex >= currentQuestions.length) { showResults(); return; }
+        const q = currentQuestions[currentIndex];
+        const progress = ((currentIndex) / currentQuestions.length) * 100;
+        document.getElementById('app').innerHTML = `
+            <div class="game-header">
+                <div class="scoreboard">⭐ Score: ${score} | 🔥 Streak: ${streak} | 🧪 XP: ${xp} | 🎖️ Lv.${level}</div>
+                <div class="timer-box" id="timerDisplay">⏱️ ${timeLeft}s</div>
+                <button id="quitBtn">🏠 Quit</button>
+            </div>
+            <div class="progress-bar-container"><div class="progress-fill" style="width:${progress}%;"></div></div>
+            <div class="question-card">
+                <div class="question-text">${q.text}</div>
+                <div class="options-grid" id="optionsGrid">
+                    ${q.options.map(opt => `<div class="option" data-opt="${opt}">${opt}</div>`).join('')}
+                </div>
+                <div id="feedbackMsg"></div>
+                <div class="badge-area">🏅 ${unlockedBadges.slice(0,4).join(' | ')}</div>
+            </div>
+        `;
+        document.querySelectorAll('.option').forEach(el => el.addEventListener('click', (e) => handleAnswer(e.currentTarget.dataset.opt)));
+        document.getElementById('quitBtn')?.addEventListener('click', () => location.reload());
+        renderTimer();
+    }
+
+    function render() {
+        if (currentQuestions.length === 0 || currentIndex >= currentQuestions.length) { 
+            if(currentQuestions.length) showResults(); else renderHome();
+            return;
+        }
+        renderGame();
+    }
+
+    renderHome();
+</script>
+</body>
+</html>
